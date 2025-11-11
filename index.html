@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div id="dropdown-menu" class="dropdown-menu hidden">
+            <a href="#" id="home-link">Home</a>
+            <a href="#" id="places-link">Places to Vote</a>
+        </div>
+
+        <div id="home-screen" class="screen">
+            <header class="header" aria-label="Home Screen Header">
+                 <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+                 <div class="menu-icon">☰</div>
+            </header>
+            <main class="main-content home-content" aria-label="Home Screen Main Content">
+                <section>
+                    <h2>Virginia Governor Election</h2>
+                    <a class="running-link" id="runningLink">Who's in the running?</a>
+                </section>
+                <section class="election-graphic">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_Virginia.svg/255px-Flag_of_Virginia.svg.png" alt="Flag of Virginia">
+                    <div class="graphic-text">
+                        <a href="#" class="main-text" id="runningVote">VOTE</a>
+                        <a href="#" class="year" id="runningYear">2025</a>
+                    </div>
+                </section>
+                <section class="info-links">
+                    <h3>What else?</h3>
+                    <a href="#" id="nearYou">Places to vote near you</a>
+                    <a href="#">State elections</a>
+                    <a href="https://www.elections.virginia.gov">Learn more about how elections work</a>
+                </section>
+            </main>
+        </div>
+
+        <div id="candidates-screen" class="screen hidden">
+            <header class="header" aria-label="Candidates Screen Header">
+                <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+                <div class="menu-icon">☰</div>
+            </header>
+            <section class="main-content" aria-label="Candidates Screen Main Content">
+                <section class="candidates-section">
+                    <h2>Virginia Governor Election Candidates</h2>
+                    <p class="subtitle">Click a candidate to find out more about them</p>
+                    <h3>Democrat</h3>
+                    <div class="candidate-row">
+                        <div class="candidate" id="showSpanberger">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Rep._Abigail_Spanberger_-_118th_Congress_%283x4_cropped%29.jpg" alt="Abigail Spanberger">
+                            <p>Spanberger</p>
+                        </div>
+                    </div>
+                    <h3>Republican</h3>
+                     <div class="candidate-row">
+                        <div class="candidate" id="showSears">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Winsome_Sears_portrait%2C_2022_%28cropped%29.jpg" alt="Winsome Sears">
+                            <p>Sears</p>
+                        </div>
+                    </div>
+                </section>
+                <section class="news-section">
+                    <h2>News</h2>
+                    <div class="news-item">Key issues in Virginia</div>
+                    <div class="news-item" id="polldata">Recent polling data</div>
+                    <div class="news-item">Upcoming debate schedule</div>
+                </section>
+            </section>
+        </div>
+
+        <div id="places-to-vote-screen" class="screen hidden">
+            <header class="header" aria-label="Places to Vote Screen Header">
+                 <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+                 <div class="menu-icon">☰</div>
+            </header>
+            <section class="main-content">
+                <h2>Places to vote</h2>
+                <p class="zip-instructions">Enter your zip code to find locations</p>
+                <div class="zip-form">
+                    <input type="text" placeholder="Enter Zip Code (e.g., 22801)">
+                    <button type="button">Find</button>
+                </div>
+                <div class="map-container" id="map">
+                </div>
+            </section>
+        </div>
+        <div id="spanberger-profile-screen" class="screen hidden">
+            <header class="header" aria-label="Spanberger Profile Screen Header">
+                <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+                <div class="menu-icon">☰</div>
+            </header>
+            <section class="main-content" aria-label="Spanberger Profile Main Content">
+                <section class="profile-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/86/Rep._Abigail_Spanberger_-_118th_Congress_%283x4_cropped%29.jpg" alt="Abigail Spanberger">
+                    <div class="profile-info">
+                        <p><span>Name:</span> Abigail Spanberger</p>
+                        <p><span>Born:</span> June 7, 1979, Red Bank, N.J.</p>
+                        <p><span>Title / Office:</span> U.S. Representative</p>
+                        <p><span>Political Affiliation:</span> Democratic Party</p>
+                    </div>
+                </section>
+                <section class="profile-summary">
+                    <h3>2025 Gubernatorial Run</h3>
+                    <p>In November 2023, Spanberger announced she would not seek reelection to Congress and would instead run for governor of Virginia in the 2025 election. She secured the nomination in April 2025. If Spanberger wins the general election on November 4, she will be the state's first female governor.
+                    In May 2025 Spanberger said she would not sign a bill to fully repeal Virginia's right-to-work law if elected governor.
+                    Spanberger is the one of the few Virginia gubernatorial candidates to refuse money from Dominion Energy, instead getting donations from the anti-Dominion watchdog Clean Virginia alongside her running mates, who defeated Dominion-backed candidates.
+                    Her priorities on immigration include scrapping Youngkin's immigration order allowing local police to help carry out Trump's ICE raids and deportation policy. She supports rejoining the Regional Greenhouse Gas Initiative, which Glenn Youngkin pulled out of after Governor Ralph Northam joined it.</p>
+                </section>
+                <section class="profile-news-links">
+                    <h3>News on Spanberger</h3>
+                    <a href="#" class="news-link" data-candidate="Abigail Spanberger" data-origin="spanberger-profile-screen">Top political news today on Spanberger</a>
+                    <a href="#">Political background of Spanberger</a>
+                </section>
+            </section>
+        </div>
+
+        <div id="sears-profile-screen" class="screen hidden">
+            <header class="header" aria-label="Sears Profile Screen Header">
+                <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+                <div class="menu-icon">☰</div>
+            </header>
+            <section class="main-content" aria-label="Sears Profile Main Content">
+                 <section class="profile-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Winsome_Sears_portrait%2C_2022_%28cropped%29.jpg" alt="Winsome Sears">
+                    <div class="profile-info">
+                        <p><span>Name:</span> Winsome Sears</p>
+                        <p><span>Born:</span> March 11, 1964, Kingston, Jamaica</p>
+                        <p><span>Title / Office:</span> Lieutenant Governor of Virginia</p>
+                        <p><span>Political Affiliation:</span> Republican Party</p>
+                    </div>
+                </section>
+                <section class="profile-summary">
+                    <h3>2025 Gubernatorial Run</h3>
+                    <p>On September 5, 2024, Earle-Sears announced her candidacy for governor of Virginia in the 2025 Virginia gubernatorial election.
+                    While speaking at an Arlington County School Board meeting to oppose the system's "transgender locker room and bathroom policies", Earle-Sears was targeted by a racist sign in a crowd of protesters outside the venue. It read, "Hey Winsome, if trans can't share your bathroom, then Blacks can't share my water fountain." All three Democratic nominees for statewide office denounced the sign, with Earle-Sears's opponent, Abigail Spanberger, stating, "No matter how much one might find someone else's beliefs objectionable, to threaten a return of Jim Crow and segregation to a Black woman is unacceptable."
+                    In August 2025, VPM News, a National Public Radio affiliate for the Greater Richmond Region, submitted a FOIA request for Lieutenant Governor Earle-Sears's schedule and records, which are required to be kept and preserved permanently. Her office provided a mostly blank, 297-page PDF file, excluding about 297 records and citing exemptions for "confidential correspondence and working papers of the Office of the Lieutenant Governor". A follow-up FOIA submission clarifying and broadening the request went unanswered within the legally required timeframe.</p>
+                </section>
+                <section class="profile-news-links">
+                    <h3>News on Sears</h3>
+                    <a href="#" class="news-link" data-candidate="Winsome Sears" data-origin="sears-profile-screen">Top political news today on Sears</a>
+                    <a href="#">Political background of Sears</a>
+                </section>
+            </section>
+        </div>
+
+        <div id="news-screen" class="screen hidden">
+            <header class="header" aria-label="News Screen Header">
+                 <div class="back-icon" id="back-to-profile">←</div>
+                 <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+            </header>
+            <section class="main-content" aria-label="News Screen Main Content">
+                <h2 id="news-header-title">News</h2>
+                <div id="news-links-container" class="profile-news-links">
+                    <p>Loading news...</p>
+                </div>
+            </section>
+        </div>
+        <div id="polling-screen" class="screen hidden">
+            <header class="header" aria-label="Polling Screen Header">
+                <div class="back-icon" id="back-to-candidates">←</div>
+                <div class="logo"><img src="Group 3.png" alt="V Logo"></div>
+            </header>
+            <section class="main-content">
+                <h2>Recent Polling Data</h2>
+                <div id="polling-results">Loading polling numbers...</div>
+            </section>
+        </div>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            //Maps stuff
+            var map = L.map('map').setView([37.5407, -77.45],  13);
+            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+            }).addTo(map);
+            const screens = document.querySelectorAll('.screen');
+            const menuIcons = document.querySelectorAll('.menu-icon');
+            const dropdownMenu = document.getElementById('dropdown-menu');
+            
+            const apiKey = 'pub_3df79e2411b5464790c2457a143717ad';
+
+            // Links for navigation
+            const runningLink = document.getElementById('runningLink');
+            const runningVote = document.getElementById('runningVote');
+            const runningYear = document.getElementById('runningYear');
+            const homeLink = document.getElementById('home-link');
+            const nearYou = document.getElementById('nearYou');
+            const placesLink = document.getElementById('places-link');
+            const showSpanberger = document.getElementById('showSpanberger'); 
+            const showSears = document.getElementById('showSears');
+            const newsLinks = document.querySelectorAll('.news-link');
+            const backToProfileButton = document.getElementById('back-to-profile');
+            const zipInput = document.querySelector('.zip-form input');
+            const findButton = document.querySelector('.zip-form button');
+            let marker; // To store the marker
+
+            // --- Helper function to switch screens ---
+            function showScreen(screenId) {
+                screens.forEach(screen => {
+                    if (screen.id === screenId) {
+                        screen.classList.remove('hidden');
+                    } else {
+                        screen.classList.add('hidden');
+                    }
+                });
+                dropdownMenu.classList.add('hidden');
+
+                if (screenId === 'places-to-vote-screen') {
+                    setTimeout(function () {
+                        map.invalidateSize();
+                    }, 10); // A small delay ensures the container is visible first
+                }
+            }
+
+            // --- Function to Fetch and Display News ---
+            async function fetchNews(candidateName) {
+                const newsContainer = document.getElementById('news-links-container');
+                const newsHeader = document.getElementById('news-header-title');
+                
+                newsHeader.textContent = `News for ${candidateName}`;
+                newsContainer.innerHTML = '<p>Loading news...</p>';
+                
+                const query = encodeURIComponent(`"${candidateName}"`);
+                const url = `https://newsdata.io/api/1/news?apikey=${apiKey}&q=${query}&language=en`;
+
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    const data = await response.json();
+
+                    newsContainer.innerHTML = ''; // Clear loading text
+
+                    if (data.results && data.results.length > 0) {
+                        data.results.forEach(article => {
+                            const link = document.createElement('a');
+                            link.href = article.link;
+                            link.textContent = article.title;
+                            link.target = "_blank"; // Open in new tab
+                            newsContainer.appendChild(link);
+                        });
+                    } else {
+                        newsContainer.innerHTML = '<p>No recent news found.</p>';
+                    }
+                } catch (error) {
+                    console.error("Failed to fetch news:", error);
+                    newsContainer.innerHTML = '<p>Sorry, could not load news at this time.</p>';
+                }
+            }
+
+            //Fetch voting locations
+            findButton.addEventListener('click', async () => {
+                const zip = zipInput.value.trim();
+
+                if (!/^\d{5}$/.test(zip)) {
+                    alert("Please enter a valid 5-digit ZIP code.");
+                    return;
+                }
+
+                // Use Nominatim Geocoding API to get lat/lon for the zip code
+                const url = `https://nominatim.openstreetmap.org/search?postalcode=${zip}&country=USA&format=json`;
+
+                try {
+                    const response = await fetch(url, {
+                        headers: { 'User-Agent': 'VoterApp/1.0' }
+                    });
+
+                    const data = await response.json();
+
+                    if (data.length === 0) {
+                        alert("Location not found for this ZIP code.");
+                        return;
+                    }
+
+                    const lat = data[0].lat;
+                    const lon = data[0].lon;
+
+                    // Move the map to this ZIP location
+                    map.setView([lat, lon], 13);
+
+                    // Add or move marker
+                    if (marker) {
+                        marker.setLatLng([lat, lon]);
+                    } else {
+                        marker = L.marker([lat, lon]).addTo(map);
+                    }
+
+                    marker.bindPopup(`Approximate voting area for ZIP: ${zip}`).openPopup();
+
+                } catch (error) {
+                    console.error("Geocoding failed:", error);
+                    alert("Error fetching location. Please try again later.");
+                }
+            });
+
+            // --- Event Listeners ---
+
+            // Handle "Recent polling data" click
+            document.querySelector('#polldata').addEventListener('click', () => {
+                showScreen('polling-screen');
+                fetchPollingData();
+            });
+
+            // Back button to candidates screen
+            document.getElementById('back-to-candidates').addEventListener('click', () => {
+                showScreen('candidates-screen');
+            });
+
+            // Function to fetch polling data
+            async function fetchPollingData() {
+                const pollingContainer = document.getElementById('polling-results');
+                pollingContainer.innerHTML = "Fetching live polling data...";
+
+                try {
+                    const response = await fetch("https://api.pollsapi.com/polls?office=governor&state=VA", {
+                        method: "GET",
+                        headers: {
+                            "Content-Type": "application/json"
+                            // "x-api-key": "YOUR_FREE_POLLS_API_KEY" // If required
+                        }
+                    });
+
+                    const data = await response.json();
+
+                    // Filter for our candidates
+                    const spanbergerPoll = data.data.find(poll => poll.candidate.includes("Spanberger"));
+                    const searsPoll = data.data.find(poll => poll.candidate.includes("Sears"));
+
+                    // Display results
+                    pollingContainer.innerHTML = `
+                        <div class="poll-card">
+                            <p><strong>Abigail Spanberger:</strong> ${spanbergerPoll ? spanbergerPoll.percentage + "%" : "No data"}</p>
+                            <p><strong>Winsome Sears:</strong> ${searsPoll ? searsPoll.percentage + "%" : "No data"}</p>
+                        </div>
+                    `;
+                } catch (error) {
+                    console.error("Polling API error:", error);
+                    pollingContainer.innerHTML = "<p>Could not load polling data. Try again later.</p>";
+                }
+            }
+
+            
+            // Toggle dropdown menu visibility
+            menuIcons.forEach(icon => {
+                icon.addEventListener('click', () => {
+                    dropdownMenu.classList.toggle('hidden');
+                });
+            });
+
+            // Navigation from Home to Candidates
+            [runningLink, runningVote, runningYear].forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showScreen('candidates-screen');
+                });
+            });
+            
+            // Navigation from Menu to Home
+            homeLink.addEventListener('click', (e) => { e.preventDefault(); showScreen('home-screen'); });
+            [placesLink, nearYou].forEach(el => el.addEventListener('click', (e) => { e.preventDefault(); showScreen('places-to-vote-screen'); }));
+
+            showSpanberger.addEventListener('click', () => showScreen('spanberger-profile-screen'));
+            showSears.addEventListener('click', () => showScreen('sears-profile-screen'));
+
+            newsLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const candidate = e.target.dataset.candidate;
+                    previousScreenId = e.target.dataset.origin; // Store where we came from
+                    showScreen('news-screen');
+                    fetchNews(candidate);
+                });
+            });
+
+            // Back Button Listener
+            backToProfileButton.addEventListener('click', () => {
+                showScreen(previousScreenId);
+            });
+
+            });
+    </script>
+</body>
+</html>
